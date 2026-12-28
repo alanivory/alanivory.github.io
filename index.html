@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alan Ivory, Landscape Ecologist</title>
+<meta name="description" content="Alan Ivory is a landscape ecologist and postdoctoral researcher at the University of Florida who studies fire, invasive plants, wildlife and other disturbances.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Alan Ivory, Landscape Ecologist">
+<meta property="og:description" content="Fire, invasive plants, wildlife and other disturbances. Postdoctoral researcher at the University of Florida.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alanivory.org/">
+<meta property="og:image" content="https://alanivory.org/img/talk-iale.jpg">
+<meta name="theme-color" content="#f1e4c8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#38231a" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..800;1,100..125,400..800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- All words, links and photos come from content.js. Edit that file, not this one. -->
+<script src="content.js"></script>
+<style>
+/* ---------- colors, type and spacing used everywhere ---------- */
+:root{
+  color-scheme:light dark;
+  --sky:light-dark(#f1e4c8,#38231a);    /* top of the page: cream, like dry grass and sand */
+  --ground:light-dark(#fcf8ef,#1f1410); /* behind the sections */
+  --ink:light-dark(#2b1910,#f6ecdc);
+  --soft:light-dark(#69513f,#cdb8a2);   /* secondary text */
+  --line:light-dark(#e2d4ba,#50382b);
+  --link:light-dark(#983a06,#f5a564);
+  --char:#2a1710;                       /* burned wood: panels, contact */
+  --pale:#f8efe0;                       /* text on char */
+  --flag:#a94409;                       /* dark orange: the open panel */
+  --ember:#f5a564;                       /* light orange: links on char */
+  --fire:#d95a10;                       /* map pins only, outlined in ink */
+  --edge:max(5vw,20px);
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0;padding:0}p{text-wrap:pretty}ul,ol{list-style:none}
+h1,h2{font-stretch:118%;font-weight:750;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h2{font-size:40px}
+h3{font-size:22px;line-height:1.25;font-weight:700;font-stretch:108%;text-wrap:balance}
+h4{font-size:17px;line-height:1.4;font-weight:650}
+img{display:block;max-width:100%}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a,button{touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.small{font-size:15px;line-height:1.5;color:var(--soft)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:20;background:var(--char);color:var(--pale);padding:12px 16px}
+section{padding:88px var(--edge)}
+section>*{max-width:1200px;margin-inline:auto}
+.lede{max-width:1200px}.lede p,p.lede{font-size:20px;line-height:1.5}
+.lede>*{max-width:62ch}
+.head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px 48px;margin-bottom:48px}
+.head p{font-size:20px;line-height:1.5;max-width:62ch}
+@media(max-width:860px){section{padding-block:56px}h2{font-size:32px}.head{grid-template-columns:1fr;margin-bottom:32px}.head p{font-size:18px}}
+
+/* ---------- section links, always at the top ---------- */
+.bar{position:sticky;top:0;z-index:10;background:var(--sky);padding:0 var(--edge);display:flex;align-items:center;gap:32px}
+.mark{font-weight:750;font-stretch:112%;color:var(--ink);text-decoration:none;white-space:nowrap;padding:16px 0;transition:opacity 160ms ease,visibility 160ms}.mark.away{opacity:0;visibility:hidden}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.links::-webkit-scrollbar{display:none}
+.links a{flex:none;display:block;color:var(--ink);text-decoration:none;font-size:15px;line-height:24px;padding:16px 10px;box-shadow:inset 0 0 0 var(--ink);transition:box-shadow 160ms ease}
+.links a[aria-current]{box-shadow:inset 0 -4px 0 var(--link)}
+@media(hover:hover) and (pointer:fine){.links a:hover{box-shadow:inset 0 -4px 0 var(--ink)}.links a[aria-current]:hover{box-shadow:inset 0 -4px 0 var(--link)}}
+@media(max-width:860px){.mark{display:none}.bar{padding:0}.links{margin:0;padding:0 10px;mask-image:linear-gradient(to right,#000 88%,transparent)}}
+
+/* ---------- opening: name, introduction, accordion ---------- */
+.intro{background:var(--sky);padding:12px var(--edge) 32px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 64px;align-items:end}
+.intro h1{font-size:clamp(52px,8.2vw,124px);line-height:.88;font-stretch:125%;font-weight:800;letter-spacing:-.045em}
+.intro h1 span{display:block}
+.intro .say{max-width:56ch;justify-self:end}.intro .say p:first-child{font-size:20px;line-height:1.45}.intro .small{margin-top:12px;color:var(--ink);opacity:.8}
+@media(max-width:860px){.intro{grid-template-columns:1fr;padding-block:24px 32px}.intro h1{font-size:clamp(64px,22vw,150px)}.intro .say{justify-self:start}.intro .say p:first-child{font-size:18px}}
+
+.quick{display:flex;gap:4px 20px;align-items:center;margin-top:8px;font-size:15px}.quick a{display:none;min-width:24px;padding:11px 0;color:var(--ink);font-weight:650}.quick button{border:0;background:none;padding:11px 0;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+@media(max-width:860px){.quick a{display:block}}
+.acc{display:flex;background:var(--char);height:clamp(480px,64svh,700px)}
+.pn{flex:1 1 0;display:grid;position:relative;grid-template-rows:minmax(0,1fr) 172px;background:var(--char);color:var(--pale);text-decoration:none;overflow:hidden;transition:flex-grow 450ms var(--ease-in-out);-webkit-tap-highlight-color:transparent}
+.pn+.pn{border-left:2px solid var(--sky)}
+.pn.on{flex-grow:3}
+.pic{position:relative;overflow:hidden;isolation:isolate}
+.pic img,.pic canvas{position:absolute;inset:0;width:100%;height:100%}
+.pic img{object-fit:cover;object-position:var(--op,center)}
+.cap{position:relative;padding:16px 20px;overflow:hidden;transition:background-color 200ms ease,color 200ms ease}
+.cap b{display:block;font-size:22px;line-height:1.15;font-weight:700;font-stretch:108%}
+.more{display:block;width:calc(300vw/7 - 48px);max-width:640px;margin-top:4px;opacity:0;visibility:hidden;transition:opacity 160ms ease,visibility 160ms}
+.more span{display:block}.more .pr{font:500 14px/1.5 "JetBrains Mono",monospace;margin-top:4px}
+.more .go{margin-top:4px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.pn.on .cap{background:var(--flag);color:#fff8ea}
+.pn.on .more{opacity:1;visibility:visible;transition-delay:180ms}
+.pn:active .cap{background:#8f3806;color:#fff8ea}
+.pn:focus-visible{outline:none}.pn:focus-visible::after{content:"";position:absolute;inset:0;border:4px solid var(--char);box-shadow:inset 0 0 0 4px #fff;pointer-events:none}
+@media(min-width:861px) and (max-width:1180px){.pn{grid-template-rows:minmax(0,1fr) 208px}.cap{padding:16px 14px}.cap b{font-size:18px}.more{width:calc(300vw/7 - 36px)}}
+@media(max-width:860px){
+  .acc{flex-direction:column;height:auto}
+  .pn{flex-shrink:0;flex-basis:auto;transition:none}.pn+.pn{border-left:0;border-top:2px solid var(--sky)}
+  .pn{grid-template:72px/minmax(0,1fr) minmax(0,1fr)}.pn .pic{order:2}.pn .cap{padding:0 20px;align-self:stretch;display:flex;align-items:center}.pn .more{display:none}
+  .pn.on{grid-template:min(62vw,340px) auto/1fr}.pn.on .pic{order:0}.pn.on .cap{display:block;padding:16px 20px 20px}.pn.on .more{display:block;width:auto;padding:0;transition:none}
+  .cap b{font-size:20px}
+}
+
+/* ---------- research ---------- */
+.themes{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:40px 48px;align-items:start}
+.th img{width:100%;object-fit:cover}.th h3{margin:16px 0 8px}
+.th:first-child{grid-row:span 2}.th:first-child img{aspect-ratio:16/10}.th:first-child h3{font-size:28px}
+.th:not(:first-child){display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:start}
+.th:not(:first-child) h3{margin-top:0}.th:not(:first-child) img{aspect-ratio:1}
+.th img.fit{object-fit:contain;background:#fff;padding:4px}
+.sub{margin-top:80px}.sub>h3{font-size:28px;margin-bottom:16px}
+.rows>li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.rows>li>*{max-width:88ch;overflow-wrap:anywhere}.rows .when{font-variant-numeric:tabular-nums;color:var(--soft)}
+.rows h4 a,p a,#o-items a{padding-block:4px}.me{font-weight:700;color:var(--ink)}
+.kind{margin-top:40px}.kind:first-of-type{margin-top:0}.kind>h4{font-size:20px;margin-bottom:12px}
+.act{margin-top:16px;min-height:44px;padding:10px 16px;border:0;background:var(--ink);color:var(--ground);font-weight:600;font-size:15px;transition:transform 160ms var(--ease-out)}
+.act:active,.chips button:active{transform:scale(.97)}
+@media(max-width:860px){.themes{grid-template-columns:1fr}.th:first-child{grid-row:auto}.rows>li{grid-template-columns:1fr}.sub{margin-top:56px}}
+@media(max-width:480px){.th:not(:first-child){grid-template-columns:1fr}.th:not(:first-child) img{aspect-ratio:4/3;object-position:50% 0}.th img.fit{aspect-ratio:1!important}}
+
+/* ---------- projects ---------- */
+#projects{background:var(--sky)}#projects .rows>li,#projects .list>li{border-color:color-mix(in srgb,var(--ink) 22%,transparent)}#projects .small{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chips button{min-height:44px;padding:8px 16px;border:2px solid var(--ink);background:transparent;font-size:15px;font-weight:600;transition:transform 160ms var(--ease-out),background-color 160ms ease}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--sky)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.list>li{padding:16px 0 20px;border-top:1px solid var(--line);display:grid;grid-template-columns:28px minmax(0,1fr);align-content:start}
+.list h3{font-size:20px;margin-bottom:4px}.list .st{margin-top:4px;font-weight:600}
+.pin{width:18px;height:28px;margin-top:1px}.pin path{fill:var(--fire);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}.pin line{stroke:var(--ink);stroke-width:1.5}
+@media(max-width:860px){.list{grid-template-columns:1fr}}
+
+/* ---------- outreach, teaching, media ---------- */
+.shots{display:grid;grid-template-columns:5fr 4fr 4fr;gap:16px;align-items:start;margin-bottom:48px}
+.shots img{width:100%;aspect-ratio:1;object-fit:cover}.shots figcaption{margin-top:8px}
+.side{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 48px;align-items:start}
+.side>img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.plain>li{padding:16px 0;border-top:1px solid var(--line)}.plain>li>*{max-width:70ch}
+#o-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+#teaching{padding-top:0}
+.press{columns:2;column-gap:48px;margin-top:24px}.press a{display:block;padding:10px 0;font-size:20px;line-height:1.3;font-weight:600;break-inside:avoid}
+@media(max-width:860px){.side,#o-items{grid-template-columns:1fr}.shots{grid-template-columns:1fr 1fr}.shots figure:first-child{grid-column:1/-1}.shots figure:first-child img{aspect-ratio:4/3}}
+@media(max-width:480px){.press{columns:1}}
+
+/* ---------- contact ---------- */
+#contact{background:var(--char);color:var(--pale)}#contact a{color:var(--ember)}#contact .small{color:#d3bfa9;margin-top:24px}
+#contact :focus-visible{outline-color:var(--ember)}
+.mail{display:inline-block;margin-top:8px;padding:8px 0;font-size:clamp(20px,3vw,34px);font-weight:700;overflow-wrap:anywhere}
+.soc{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:16px}.soc a{padding:10px 0;min-width:24px}
+footer{background:var(--char);color:#d3bfa9;font-size:15px;padding:0 var(--edge) max(32px,env(safe-area-inset-bottom))}footer p{max-width:1200px;margin:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pn,.act,.chips button{transition:none}.act:active,.chips button:active{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#research">Skip to research</a>
+<div class="bar"><a class="mark" href="#top"></a>
+  <nav class="links" aria-label="Sections"><a href="#research">Research</a><a href="#projects">Projects</a><a href="#outreach">Outreach</a><a href="#teaching">Teaching</a><a href="#media">Interviews &amp; Media</a><a href="#contact">Contact</a><a class="cv" href="#">CV</a></nav></div>
+<header id="top">
+  <div class="intro"><h1 id="name"></h1><div class="say"><p id="tagline"></p><p class="small" id="role"></p><p class="quick"><a class="cv" href="#">CV</a><a href="#contact">Contact</a><button id="pause" type="button">Pause the fire</button></p></div></div>
+  <nav class="acc" id="acc" aria-label="Photo menu"></nav>
+</header>
+<main>
+<section id="research">
+  <div class="head"><h2>Research</h2><p id="r-intro"></p></div>
+  <div class="themes" id="themes"></div>
+  <div class="sub"><h3>Publications</h3><ol class="rows" id="pubs"></ol></div>
+  <div class="sub"><h3>Presentations</h3><div id="talks"></div></div>
+</section>
+<section id="projects">
+  <div class="head"><h2>Projects</h2><p id="p-intro"></p></div>
+  <div class="chips" id="chips" role="group" aria-label="Show projects about"></div><ul class="list" id="pg"></ul>
+</section>
+<section id="outreach">
+  <div class="head"><h2>Outreach</h2><p id="o-intro"></p></div>
+  <div class="shots" id="o-photos"></div><ul class="plain" id="o-items"></ul>
+</section>
+<section id="teaching">
+  <div class="head"><h2>Teaching</h2><p id="t-intro"></p></div>
+  <div class="side"><img id="t-img" alt=""><ul class="plain" id="t-items"></ul></div>
+</section>
+<section id="media" style="padding-top:0">
+  <div class="head"><h2>Interviews &amp; Media</h2><p id="m-text"></p></div>
+  <div class="side"><img id="m-img" alt=""><div><h3 id="m-big"></h3><div class="press" id="wall"></div></div></div>
+  <div class="sub"><h3>Radio, TV and podcasts</h3><ul class="rows" id="bc"></ul></div>
+</section>
+<section id="contact"><div class="side" style="align-items:center">
+  <div><h2>Contact</h2><p style="margin-top:16px" id="c-note"></p><a class="mail" id="c-mail" href="#"></a><p class="small" id="c-addr"></p><div class="soc" id="c-soc"></div></div>
+  <img id="c-img" alt="">
+</div></section>
+</main>
+<footer><p id="foot"></p></footer>
+
+<script>
+{
+const C=window.SITE||{};
+if(!window.SITE)document.body.insertAdjacentHTML('afterbegin','<p style="padding:16px;background:#a94409;color:#fff8ea">The site text did not load. Check content.js near your last edit: a missing comma or quote mark is the usual cause.</p>');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>{u=String(u||'').trim();if(/^www\./i.test(u))u='https://'+u;return !u||/^(?!https?:|mailto:)[a-z][a-z0-9+.-]*:/i.test(u)?'#':esc(u)};
+/* titles allow *italics* only, so species names can be set properly */
+const it=s=>esc(s).replace(/\*([^*]+)\*/g,'<i>$1</i>');
+const md=s=>esc(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,u)=>`<a href="${url(u.replace(/&amp;/g,'&'))}">${t}</a>`).replace(/\*([^*]+)\*/g,'<i>$1</i>');
+const $=id=>document.getElementById(id),put=(id,h)=>{$(id).innerHTML=h};
+/* Alan's name is set in bold wherever it appears in an author list */
+const who=s=>esc(s).replace(/Ivory, A\.(A\.)?( II)?/g,'<span class="me">$&</span>');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- fill the page from content.js ---------- */
+document.querySelector('.mark').textContent=C.name||'';
+put('name',String(C.name||'').split(' ').map(w=>`<span>${esc(w)}</span>`).join(' '));
+document.title=(C.name||'')+', Landscape Ecologist';
+put('tagline',md(C.tagline));put('role',md(C.role));
+document.querySelectorAll('.cv').forEach(a=>a.href=url(C.cvLink));
+const R=C.research||{};put('r-intro',md(R.intro));
+put('themes',(R.themes||[]).map(t=>`<article class="th"><img${t.fit==='contain'?' class="fit"':''} src="${url(t.img)}" alt="${esc(t.alt)}"><div><h3>${it(t.title)}</h3><p>${md(t.text)}</p></div></article>`).join(''));
+put('pubs',(C.publications||[]).map(p=>`<li><span class="when">${esc(p.year)}</span><div><h4>${p.url?`<a href="${url(p.url)}">${it(p.title)}</a>`:it(p.title)}</h4><p class="small">${who(p.authors)}</p><p class="small"><i>${esc(p.journal)}</i>${/doi\.org\//.test(p.url)?', '+esc(p.url):''}</p></div></li>`).join(''));
+const TT=C.talks||[],FEW=3,KIND={Oral:'Oral presentations',Poster:'Posters','Invited panel':'Invited panels'};
+put('talks',[...new Set(TT.map(t=>t.type))].map(g=>{const L=TT.filter(t=>t.type===g),nm=KIND[g]||g;
+  return `<div class="kind"><h4>${esc(nm)}</h4><ul class="rows">${L.map((t,i)=>`<li${i>=FEW?' hidden':''}><span class="when">${esc(t.date)}</span><div><h4>${it(t.title)}</h4><p class="small">${who(t.authors)}</p><p class="small">${esc(t.where)}</p></div></li>`).join('')}</ul>${L.length>FEW?`<button class="act" aria-expanded="false" data-n="${L.length} ${esc(nm.toLowerCase())}">Show all ${L.length} ${esc(nm.toLowerCase())}</button>`:''}</div>`}).join(''));
+$('talks').addEventListener('click',e=>{const b=e.target.closest('.act');if(!b)return;const open=b.getAttribute('aria-expanded')!=='true';
+  const li=[...b.parentNode.querySelectorAll('li')];li.forEach((x,i)=>x.hidden=!open&&i>=FEW);
+  b.setAttribute('aria-expanded',open);b.textContent=open?`Show the ${FEW} newest`:`Show all ${b.dataset.n}`;
+  if(!open)b.scrollIntoView({block:'center',behavior:'auto'})});
+put('p-intro',md(C.projectIntro));
+const done=s=>/^(published|live)$/i.test(s),PIN='<svg class="pin" viewBox="0 0 18 28" aria-hidden="true"><line x1="2" y1="1" x2="2" y2="28"/><path d="M2 2h14v10H2z"/></svg>';
+put('chips',[{key:'all',label:'All'},...(C.projectFilters||[])].map((f,i)=>`<button data-f="${esc(f.key)}" aria-pressed="${!i}">${esc(f.label)}</button>`).join(''));
+const showJ=f=>{put('pg',(C.projects||[]).filter(j=>f==='all'||j.theme===f).sort((a,b)=>done(b.status)-done(a.status)).map(j=>`<li><span>${done(j.status)?PIN:''}</span><div><h3>${it(j.title)}</h3><p>${md(j.text)}</p><p class="small st">${esc(j.status)}</p></div></li>`).join(''));
+  [...$('chips').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f))};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showJ(b.dataset.f)});showJ('all');
+const items=L=>(L||[]).map(i=>`<li><h3>${it(i.title)}</h3><p>${md(i.text)}</p></li>`).join('');
+const O=C.outreach||{};put('o-intro',md(O.intro));put('o-items',items(O.items));
+put('o-photos',(O.photos||[]).map(p=>`<figure><img src="${url(p.img)}" alt="${esc(p.alt)}"><figcaption class="small">${md(p.caption)}</figcaption></figure>`).join(''));
+const T=C.teaching||{};put('t-intro',md(T.intro));$('t-img').src=url(T.img);$('t-img').alt=T.alt||'';put('t-items',items(T.items));
+const M=C.media||{};$('m-img').src=url(M.img);$('m-img').alt=M.alt||'';$('m-big').textContent=M.big||'';put('m-text',md(M.text));
+put('wall',(M.press||[]).map(p=>`<a href="${url(p.url)}">${esc(p.name)}</a>`).join(''));
+put('bc',(M.broadcasts||[]).map(b=>`<li><span class="when">${esc(b.date)}</span><h4>${b.url?`<a href="${url(b.url)}">${esc(b.show)}</a>`:esc(b.show)}</h4></li>`).join(''));
+const K=C.contact||{};put('c-note',md(K.note));$('c-mail').textContent=K.email||'';$('c-mail').href='mailto:'+(K.email||'');
+put('c-addr',(K.address||[]).map(esc).join('<br>'));put('c-soc',(K.social||[]).map(s=>`<a href="${url(s.url)}">${esc(s.name)}</a>`).join(''));
+$('c-img').src=url(K.img);$('c-img').alt=K.alt||'';$('foot').textContent=C.footer||'';
+
+/* on tall screens the last section never reaches the reading line, so check for the page end */
+const atEnd=()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)tabs.forEach(a=>a.hash==='#contact'?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',atEnd,{passive:true});
+/* mark the section being read in the top links */
+const tabs=[...document.querySelectorAll('.links a[href^="#"]')].filter(a=>a.hash.length>1);
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;tabs.forEach(a=>{const on=a.hash==='#'+e.target.id;
+  if(on){a.setAttribute('aria-current','true');const n=a.parentNode;n.scrollTo({left:a.offsetLeft-n.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:still?'auto':'smooth'})}else a.removeAttribute('aria-current')})}),{rootMargin:'-30% 0px -65% 0px'});
+document.querySelectorAll('#top,main section').forEach(s=>spy.observe(s));
+/* the small name in the bar appears once the large one has scrolled away */
+new IntersectionObserver(e=>document.querySelector('.mark').classList.toggle('away',e[0].isIntersecting)).observe($('name'));
+
+/* ---------- the accordion: photos drawn in ASCII, with fire ---------- */
+const P=C.panels||[],acc=$('acc');
+acc.innerHTML=P.map((p,i)=>`<a class="pn${i?'':' on'}" href="#${esc(p.goes)}"><span class="pic"><img src="${url(p.img)}" alt="" style="--op:${esc(p.focus||'50% 50%')}"><canvas aria-hidden="true"></canvas></span><span class="cap"><b>${esc(p.title)}</b><span class="more"><span>${md(p.blurb).replace(/<\/?a\b[^>]*>/g,'')}</span><span class="pr">${esc(p.prompt)}</span><span class="go">Go to ${esc(p.title)}</span></span></span></a>`).join('');
+const CW=7,CH=12;                               /* one character cell, in pixels */
+const RAMP=' .:-=+*#%@',FLAME=' .,:;-=+*#%@';   /* dark to bright, cool to hot */
+const heat=v=>v>24?'#fff3c4':v>17?'#ffd061':v>10?'#ff8f33':v>5?'#e04a22':'#8a2a26';
+const S=[...acc.children].map((el,i)=>{const cv=el.querySelector('canvas');return{el,i,cv,img:el.querySelector('img'),cx:cv.getContext('2d'),w:0,h:0,cols:0,rows:0,lum:null,col:null,fire:null,edge:null,burn:i?0:1,focus:(P[i].focus||'50% 50%').split(/\s+/).map(v=>parseFloat(v)/100)}});
+const oc=document.createElement('canvas'),ox=oc.getContext('2d',{willReadFrequently:true});
+/* read the photo into one brightness and one color per character cell */
+function sample(s){const r=s.cv.getBoundingClientRect();if(!r.width||Math.abs(r.width-s.w)<3&&Math.abs(r.height-s.h)<3&&s.fire)return;
+  s.w=r.width;s.h=r.height;const d=Math.min(devicePixelRatio||1,2);s.cv.width=r.width*d;s.cv.height=r.height*d;s.cx.setTransform(d,0,0,d,0,0);
+  const cols=Math.max(1,Math.ceil(r.width/CW)),rows=Math.max(1,Math.ceil(r.height/CH)),old=s.fire,oc0=s.cols,or0=s.rows;
+  s.fire=new Uint8Array(cols*rows);
+  if(old)for(let y=0;y<Math.min(rows,or0);y++)for(let x=0;x<cols;x++)s.fire[(rows-1-y)*cols+x]=old[(or0-1-y)*oc0+x%oc0];
+  s.edge=Array.from({length:cols},(_,x)=>5+3*Math.sin(x*.35+s.i)+2*Math.sin(x*.9)+Math.random()*2);
+  s.cols=cols;s.rows=rows;s.lum=null;const im=s.img;if(!im.complete||!im.naturalWidth)return;
+  try{oc.width=cols;oc.height=rows;const sc=Math.max(r.width/im.naturalWidth,r.height/im.naturalHeight),vw=r.width/sc,vh=r.height/sc;
+    ox.drawImage(im,(im.naturalWidth-vw)*s.focus[0],(im.naturalHeight-vh)*(s.focus[1]??.5),vw,vh,0,0,cols,rows);
+    const px=ox.getImageData(0,0,cols,rows).data,n=cols*rows;s.lum=new Float32Array(n);s.col=new Array(n);let lo=1,hi=0;
+    for(let k=0;k<n;k++){const L=s.lum[k]=(.3*px[k*4]+.59*px[k*4+1]+.11*px[k*4+2])/255;if(L<lo)lo=L;if(L>hi)hi=L}
+    for(let k=0;k<n;k++){s.lum[k]=(s.lum[k]-lo)/(hi-lo||1);s.col[k]=`rgb(${px[k*4]*.6+98|0},${px[k*4+1]*.6+82|0},${px[k*4+2]*.6+66|0})`}
+  }catch(e){s.lum=null}}   /* opened from a folder, some browsers block reading photos: fire still runs */
+let wind=0,aim=0;
+/* each flame cell passes its heat to the cell above, drifting with the wind */
+function spread(s){const{cols,rows,fire}=s,open=s.el.classList.contains('on'),burning=s.burn>0&&s.burn<1,peak=Math.max(7,Math.min(13,rows*.4));
+  for(let x=0;x<cols;x++)fire[(rows-1)*cols+x]=burning?20+Math.random()*7:open?0:peak*(.55+Math.random()*.6);
+  for(let y=1;y<rows;y++)for(let x=0;x<cols;x++){const k=y*cols+x,lean=Math.random()<Math.abs(wind)?Math.sign(wind):0,j=x+Math.floor(Math.random()*3)-1+lean;
+    if(j<0||j>=cols)continue;fire[(y-1)*cols+j]=Math.max(0,fire[k]-(Math.random()<.62?1:0)-(open&&!burning?2:0))}}
+function draw(s){const{cx,cols,rows,fire,lum,col,edge}=s;cx.clearRect(0,0,s.w,s.h);cx.font='700 11px "JetBrains Mono",monospace';cx.textBaseline='top';
+  const line=rows-s.burn*(rows+13);
+  if(s.burn<1){cx.fillStyle='#2a1710';if(!s.burn)cx.fillRect(0,0,s.w,s.h);else for(let x=0;x<cols;x++)cx.fillRect(x*CW,0,CW+1,Math.max(0,Math.ceil(line+edge[x])*CH))}
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const k=y*cols+x,v=fire[k],cut=s.burn?Math.ceil(line+edge[x]):rows+1;
+    if(v>2){cx.fillStyle=heat(v);cx.fillText(FLAME[Math.min(FLAME.length-1,v>>1)],x*CW,y*CH);continue}
+    if(y>=cut)continue;
+    if(y>=cut-2&&s.burn>0){cx.fillStyle=Math.random()<.5?'#ff8f33':'#ffd061';cx.fillText('%#*'[x%3],x*CW,y*CH);continue}
+    if(lum){const L=lum[k];if(L<.08)continue;cx.fillStyle=col[k];cx.fillText(RAMP[Math.min(RAMP.length-1,L*RAMP.length|0)],x*CW,y*CH)}}}
+let visible=true,last=0,running=false,paused=false;
+function tick(){wind+=(aim-wind)*.08;S.forEach(s=>{const open=s.el.classList.contains('on');
+  s.burn=still?+open:Math.max(0,Math.min(1,s.burn+(open?.04:-.12)));sample(s);if(!s.fire)return;if(!still)spread(s);draw(s)})}
+function loop(t){if(!visible||still||paused||document.hidden){running=false;return}if(t-last>50){tick();last=t}requestAnimationFrame(loop)}
+const start=()=>{if(!running&&!still&&!paused){running=true;requestAnimationFrame(loop)}};
+new IntersectionObserver(e=>{visible=e[0].isIntersecting;start()}).observe(acc);
+document.addEventListener('visibilitychange',start);
+/* moving the pointer across the panels sets the wind */
+acc.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')aim=(e.clientX/innerWidth*2-1)*.7});
+acc.addEventListener('pointerleave',()=>aim=0);
+/* reduced motion: one still picture with flames already in place */
+const stop=$('pause');stop.hidden=still;stop.addEventListener('click',()=>{paused=!paused;stop.textContent=paused?'Start the fire':'Pause the fire';if(paused){S.forEach(s=>{s.burn=+s.el.classList.contains('on');if(s.burn)s.fire?.fill(0);if(s.fire)draw(s)})}else start()});
+const settle=()=>S.forEach(s=>{s.burn=+s.el.classList.contains('on');sample(s);if(s.fire){if(s.burn)s.fire.fill(0);draw(s)}});
+const calm=()=>S.forEach(s=>{s.burn=+s.el.classList.contains('on');sample(s);if(!s.fire)return;s.fire.fill(0);if(!s.burn)for(let k=0;k<s.rows;k++)spread(s);draw(s)});
+S.forEach(s=>s.img.addEventListener('load',()=>{s.w=0;still?calm():sample(s)}));
+if(still){calm();new ResizeObserver(calm).observe(acc);document.fonts?.ready.then(calm)}
+const open=el=>{if(el.classList.contains('on'))return;const y=el.getBoundingClientRect().top;
+  S.forEach(s=>s.el.classList.toggle('on',s.el===el));
+  const dy=el.getBoundingClientRect().top-y;if(dy)scrollBy({top:dy,behavior:'instant'});   /* phones: keep the tapped panel under the finger */
+  if(still)calm();else if(paused){settle();setTimeout(settle,480)}};
+const narrow=matchMedia('(max-width:860px)');   /* stacked panels open on a tap or click, never on hover */
+S.forEach(s=>{const el=s.el;let touch=false;
+  el.addEventListener('pointerdown',e=>touch=e.pointerType!=='mouse');
+  el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!narrow.matches)open(el)});
+  el.addEventListener('focus',()=>{if(el.matches(':focus-visible'))open(el)});
+  el.addEventListener('click',e=>{if((touch||narrow.matches&&e.detail)&&!el.classList.contains('on')){e.preventDefault();open(el)}touch=false})});
+}
+</script>
+</body>
+</html>
