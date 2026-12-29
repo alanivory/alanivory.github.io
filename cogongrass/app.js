@@ -5,7 +5,7 @@ import config from './config.js';
 
 const $ = id => document.getElementById(id);
 const state = { cover: config.startCover, unit: 'pct', area: null };
-let meta, ids, weight, change, refits, index, counties, states, map, overlay, drawing = null;
+let meta, ids, weight, change, index, counties, states, map, overlay, drawing = null;
 
 // ---- 1. Numbers and wording ----------------------------------------------------
 const decimals = { pct: 1, abs: 2 };
@@ -33,9 +33,9 @@ async function unzip(url) {
 const json = url => fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.json(); });
 
 async function load() {
-  let cells, boot;
-  [meta, cells, boot, counties, states] = await Promise.all([
-    json('data/meta.json'), unzip('data/cells.bin.gz'), unzip('data/refits.bin.gz'),
+  let cells;
+  [meta, cells, counties, states] = await Promise.all([
+    json('data/meta.json'), unzip('data/cells.bin.gz'),
     json('data/counties.geojson'), json('data/states.geojson')]);
   const n = meta.n;
   ids = new Int32Array(cells, 0, n);
@@ -51,18 +51,12 @@ async function load() {
     }
     change[unit] = out;
   });
-  const m = n * meta.refits;
-  refits = { pct: new Int16Array(boot, 0, m), abs: new Int16Array(boot, m * 2, m) };
   index = new Int32Array(meta.ncol * meta.nrow).fill(-1);
   ids.forEach((id, i) => { index[id] = i; });
 }
 
 // ---- 3. Summaries -----------------------------------------------------------------
 const all = { name: 'Whole longleaf pine range', kind: 'range' };
-function quantile(sorted, p) {                      // same rule as R's default
-  const h = (sorted.length - 1) * p, lo = Math.floor(h);
-  return sorted[lo] + (h - lo) * ((sorted[lo + 1] ?? sorted[lo]) - sorted[lo]);
-}
 function mean(values, offset, cells) {
   let s = 0, w = 0;
   for (const i of cells) { s += values[offset + i] * weight[i]; w += weight[i]; }
@@ -70,24 +64,15 @@ function mean(values, offset, cells) {
 }
 function summarize(area) {
   if (area.curve) return area;
-  area.curve = {}; area.range = {};
+  area.curve = {};
   for (const unit of ['pct', 'abs']) {
     if (area.kind === 'range') {
       area.curve[unit] = meta.region.map(r => r[unit]);
       continue;
     }
     area.curve[unit] = Array.from({ length: 101 }, (_, k) => mean(change[unit], k * meta.n, area.cells));
-    const scale = unit === 'pct' ? 100 : 1e4;
-    const runs = Array.from({ length: meta.refits }, (_, b) => mean(refits[unit], b * meta.n, area.cells) / scale).sort((a, b) => a - b);
-    area.range[unit] = [quantile(runs, .025), quantile(runs, .975)];
   }
   return area;
-}
-const regionRange = (unit, k) => [meta.region[k][unit + '_lo'], meta.region[k][unit + '_hi']];
-function rangeFor(area, unit, k) {
-  return area.kind !== 'range' && k >= meta.max_field
-    ? { local: true, v: area.range[unit] }
-    : { local: area.kind === 'range', v: regionRange(unit, k) };
 }
 
 // ---- 4. Which squares an area covers ------------------------------------------------
@@ -351,13 +336,6 @@ $('upload').addEventListener('change', async e => {
 });
 
 // ---- 7. Panel: result, curve, legend, table ---------------------------------------------
-function rangeText(area, unit, k) {
-  const { local, v } = rangeFor(area, unit, k);
-  const span = `${num(v[0], unit, true)} to ${num(v[1], unit, true)}${unit === 'abs' ? ' units' : ''}`;
-  if (k === 0) return '';
-  if (local) return `Likely range: ${span}.`;
-  return `Likely range for the whole region: ${span}. A range for this area is available from ${meta.max_field}% cover.`;
-}
 function scaleText(area) {
   const acres = meta.square_acres.toLocaleString('en-US');
   if (area.kind === 'point') return `This describes the roughly ${acres} acres around this point, not your property alone.`;
@@ -373,14 +351,10 @@ const Y = (v, u) => box.top + (axis[u].max - v) / (axis[u].max - axis[u].min) * 
 function drawChart(area) {
   const u = state.unit, k = state.cover, c = area.curve[u], f = meta.max_field, base = box.h - box.bottom;
   const pts = arr => arr.map(([a, b]) => `${X(a).toFixed(1)},${Y(b, u).toFixed(1)}`).join(' ');
-  const lo = [], hi = [];
-  if (area.kind === 'range') meta.region.forEach(r => { lo.push([r.cover, r[u + '_lo']]); hi.unshift([r.cover, r[u + '_hi']]); });
-  else { const [a, b] = area.range[u]; lo.push([f, a], [100, a]); hi.push([100, b], [f, b]); }
   $('chart').innerHTML = `<svg viewBox="0 0 ${box.w} ${box.h}" role="img" aria-label="Predicted change in diversity from 0 to 100% cogongrass cover. The slider below reads out each value.">
     <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch" y2="6"/></pattern></defs>
     <rect x="${X(f)}" y="${box.top}" width="${X(100) - X(f)}" height="${base - box.top}" fill="url(#hatch)"/>
     ${axis[u].ticks.map(t => `<line class="${t ? 'grid' : 'zero'}" x1="${X(0)}" x2="${X(100)}" y1="${Y(t, u)}" y2="${Y(t, u)}"/><text x="${X(0)}" y="${Y(t, u) - 4}">${t ? num(t, u).replace('.0', '') : 'No change'}</text>`).join('')}
-    <polygon class="band" points="${pts([...lo, ...hi])}"/>
     <polyline class="line" points="${pts(c.map((v, i) => [i, v]))}"/>
     <line class="now" x1="${X(k)}" x2="${X(k)}" y1="${box.top}" y2="${base}"/>
     <circle class="dot" cx="${X(k)}" cy="${Y(c[k], u)}" r="6"/>
@@ -395,9 +369,8 @@ function drawLegend() {
 }
 function drawTable(area) {
   const u = state.unit, ks = [0, 10, 20, 30, 40, 50, 60, 70, 80, 85, 90, 92, 100];
-  $('table').innerHTML = `<table><thead><tr><th scope="col">Cover</th><th scope="col">Change${u === 'abs' ? ' (units)' : ''}</th><th scope="col">Likely range${area.kind === 'range' ? '' : '*'}</th></tr></thead><tbody>` +
-    ks.map(k => { const r = rangeFor(area, u, k); return `<tr><td>${k}%</td><td>${num(area.curve[u][k], u, true)}</td><td>${k ? `${num(r.v[0], u, true)} to ${num(r.v[1], u, true)}${r.local ? '' : '*'}` : ''}</td></tr>`; }).join('') +
-    `</tbody></table>${area.kind === 'range' ? '' : '<p class="small">* Range for the whole region, not this area.</p>'}`;
+  $('table').innerHTML = `<table><thead><tr><th scope="col">Cover</th><th scope="col">Change${u === 'abs' ? ' (units)' : ''}</th></tr></thead><tbody>` +
+    ks.map(k => `<tr><td>${k}%</td><td>${num(area.curve[u][k], u, true)}</td></tr>`).join('') + '</tbody></table>';
 }
 function render() {
   const { cover: k, unit: u, area } = state;
@@ -406,7 +379,6 @@ function render() {
   $('beyond').hidden = k <= meta.max_field;
   $('areaname').textContent = area.name;
   $('headline').textContent = headline(area.curve[u][k], u);
-  $('range').textContent = rangeText(area, u, k);
   $('scale').textContent = scaleText(area);
   $('clear').hidden = area.kind === 'range';
   document.querySelectorAll('[data-unit]').forEach(b => b.setAttribute('aria-pressed', b.dataset.unit === u));
@@ -431,11 +403,10 @@ function save(blob, name) {
 }
 function csvText() {
   const a = state.area, q = s => `"${String(s).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
-  const rows = [['area', 'map_squares', 'cogongrass_cover_percent', 'change_percent', 'change_percent_low', 'change_percent_high', 'change_shannon', 'change_shannon_low', 'change_shannon_high', 'range_describes', 'beyond_field_data', 'source']];
+  const rows = [['area', 'map_squares', 'cogongrass_cover_percent', 'change_percent', 'change_shannon', 'beyond_field_data', 'source']];
   for (let k = 0; k <= 100; k++) {
-    const p = rangeFor(a, 'pct', k), s = rangeFor(a, 'abs', k);
-    rows.push([q(a.name), a.cells?.length ?? meta.n, k, a.curve.pct[k].toFixed(2), p.v[0].toFixed(2), p.v[1].toFixed(2), a.curve.abs[k].toFixed(4), s.v[0].toFixed(4), s.v[1].toFixed(4),
-      q(p.local ? 'this area' : 'whole region'), k > meta.max_field ? 'yes' : 'no', q(config.citation)]);
+    rows.push([q(a.name), a.cells?.length ?? meta.n, k, a.curve.pct[k].toFixed(2), a.curve.abs[k].toFixed(4),
+      k > meta.max_field ? 'yes' : 'no', q(config.citation)]);
   }
   return '\ufeff' + rows.map(r => r.join(',')).join('\r\n') + '\r\n';
 }
@@ -459,9 +430,8 @@ async function makePdf() {
   const top = y, half = W / 2 - 10;                                // both units side by side
   let low = y;
   ['pct', 'abs'].forEach((u, i) => {
-    y = top; const x = L + i * (half + 20), r = rangeFor(a, u, k);
+    y = top; const x = L + i * (half + 20);
     text(`${num(a.curve[u][k], u, true)}${u === 'abs' ? ' Shannon units' : ''}`, 20, 'bold', half, x);
-    if (k) text(`Likely range${r.local ? '' : ' for the whole region'}: ${num(r.v[0], u, true)} to ${num(r.v[1], u, true)}`, 9.5, 'normal', half, x);
     low = Math.max(low, y);
   });
   y = low + 2;
@@ -486,18 +456,16 @@ async function makePdf() {
   doc.setFillColor('#eee9df').rect(cx(meta.max_field), y, cx(100) - cx(meta.max_field), ch, 'F');
   doc.setFontSize(8).setFont('helvetica', 'normal').setTextColor('#69513f');
   axis[u].ticks.forEach(t => { doc.setDrawColor(t ? '#e2d4ba' : '#69513f').setLineWidth(.6).line(cx(0), cy(t), cx(100), cy(t)); doc.text(plain(num(t, u)).replace('.0%', '%'), L + 34, cy(t) + 3, { align: 'right' }); });
-  const path = (v, color, width, dash = []) => { doc.setDrawColor(color).setLineWidth(width).setLineDashPattern(dash, 0); for (let i = 1; i < v.length; i++) doc.line(cx(v[i - 1][0]), cy(v[i - 1][1]), cx(v[i][0]), cy(v[i][1])); doc.setLineDashPattern([], 0); };
-  const from = a.kind === 'range' ? 0 : meta.max_field;
-  [0, 1].forEach(s => path(Array.from({ length: 101 - from }, (_, i) => [from + i, rangeFor(a, u, from + i).v[s]]), '#b98a62', .8, [3, 2]));
+  const path = (v, color, width) => { doc.setDrawColor(color).setLineWidth(width); for (let i = 1; i < v.length; i++) doc.line(cx(v[i - 1][0]), cy(v[i - 1][1]), cx(v[i][0]), cy(v[i][1])); };
   path(a.curve[u].map((v, i) => [i, v]), '#983a06', 1.8);
   doc.setFillColor('#983a06').circle(cx(k), cy(a.curve[u][k]), 3.5, 'F');
   [0, 25, 50, 75, 100].forEach(t => doc.text(`${t}%`, cx(t), y + ch + 11, { align: t === 100 ? 'right' : 'center' }));
   y += ch + 17;
-  text(`Solid line: prediction. Dashed lines: likely range${from ? `, available for this area from ${from}% cover` : ''}. Shaded: beyond the ${meta.max_field}% cover measured in the field.`, 8, 'normal', W, L, '#69513f'); y += 6;
+  text(`Line: prediction. Shaded: beyond the ${meta.max_field}% cover measured in the field.`, 8, 'normal', W, L, '#69513f'); y += 6;
 
   text(config.actionTitle, 10.5, 'bold'); text(`${config.actionText} ${config.actionLink.url}`, 9); y += 5;
   text('Limits', 10.5, 'bold');
-  text('Only 8 of 206 field plots had more than 80% cogongrass cover, so the size and timing of the drop are estimates. The range is the middle 95% of 30 model refits. The map shows what the model predicts if cogongrass reached this cover, not where cogongrass is now.', 9); y += 5;
+  text('Only 8 of 206 field plots had more than 80% cogongrass cover, so the size and timing of the drop are estimates. The map shows what the model predicts if cogongrass reached this cover, not where cogongrass is now.', 9); y += 5;
   text(`${config.paperStatus} ${config.citation} ${config.agencyNotice}`.trim(), 8, 'normal', W, L, '#69513f');
   doc.setProperties({ title: `${config.title}: ${a.name}` });
   return { blob: doc.output('blob'), pages: doc.getNumberOfPages(), end: y };
@@ -521,9 +489,7 @@ config.logos.forEach(l => { const a = document.createElement('a'), i = new Image
 
 try {
   await load();
-  const last = meta.region[100];
   $('acres').textContent = meta.square_acres.toLocaleString('en-US');
-  $('refitnote').textContent = `At full cover the main model predicts a loss of ${Math.abs(last.pct).toFixed(0)}% across the region. The refits average ${Math.abs(last.pct_mean).toFixed(0)}%, and some show no loss.`;
   states.features.sort((a, b) => a.properties.NAME.localeCompare(b.properties.NAME)).forEach(s => $('state').add(new Option(s.properties.NAME, s.properties.STUSPS)));
   state.area = summarize(all);
   render(); drawLegend(); setUpOverlay(); paint(); setUpMap();

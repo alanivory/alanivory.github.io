@@ -44,7 +44,6 @@ input[type=text], select { width: 100%; }
 #chart text { font: 500 12px var(--font); fill: var(--soft); font-variant-numeric: tabular-nums; }
 #chart .grid { stroke: var(--line); }
 #chart .zero { stroke: var(--soft); }
-#chart .band { fill: var(--link); opacity: .16; }
 #chart .line { fill: none; stroke: var(--link); stroke-width: 2.25; stroke-linejoin: round; }
 #chart .now { stroke: var(--ink); stroke-width: 1.5; }
 #chart .dot { fill: var(--link); stroke: var(--ground); stroke-width: 2; }
