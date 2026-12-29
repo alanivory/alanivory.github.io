@@ -26,7 +26,7 @@ window.SITE = {
       blurb: "Disturbance and landscape ecology, from field plots to satellite data", prompt: "invasion × fire × wildlife × biodiversity" },
     { title: "Projects", goes: "projects", img: "img/cogongrass.jpg",
       blurb: "Published and in progress, plus the tools I build", prompt: "ls ./projects" },
-    { title: "Outreach", goes: "outreach", img: "img/k12.jpg",
+    { title: "Outreach", goes: "outreach", img: "img/k12.jpg", focus: "50% 0%",
       blurb: "Scientists in Florida classrooms, museums and teacher workshops", prompt: "science in every school" },
     { title: "Teaching", goes: "teaching", img: "img/field-trip.jpg",
       blurb: "Field sampling, biology labs and occupancy modeling in R", prompt: "from field data to models" },
