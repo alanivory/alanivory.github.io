@@ -219,6 +219,7 @@ window.SITE = {
     address: ["School of Forest, Fisheries, and Geomatics Sciences", "University of Florida", "Gainesville, Florida"],
     social: [
       { name: "ORCID", url: "https://orcid.org/0000-0002-2826-0133" },
+      { name: "Google Scholar", url: "https://scholar.google.com/citations?user=UZKWj2UAAAAJ" },
       { name: "X", url: "https://x.com/DrewIvory352" },
       { name: "LinkedIn", url: "https://www.linkedin.com/in/alan-ivory-4b06a8169/" },
       { name: "Instagram", url: "https://www.instagram.com/drew.ivory19/" },
