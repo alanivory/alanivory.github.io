@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cogongrass Biodiversity Scenario Explorer</title>
+<meta name="description" content="See how plant diversity is predicted to change as cogongrass cover rises across the longleaf pine range of the southeastern United States.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232a1710'/%3E%3Cpath d='M2 5h7l2 7h3' fill='none' stroke='%23f5a564' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 id="title">Cogongrass Biodiversity Scenario Explorer</h1>
+  <a id="home" href="https://alanivory.org">alanivory.org</a>
+</header>
+
+<main>
+  <section id="mapwrap" aria-label="Map">
+    <div id="map"></div>
+    <div id="legend"></div>
+    <div id="drawbar" hidden>
+      <span id="drawhint">Click the map to add corners.</span>
+      <button type="button" id="drawdone" disabled>Finish area</button>
+      <button type="button" id="drawcancel">Cancel</button>
+    </div>
+    <p id="loading" role="status">Loading the map…</p>
+  </section>
+
+  <div id="panel">
+    <section aria-labelledby="covertitle">
+      <div class="row">
+        <h2 id="covertitle"><label for="cover">If cogongrass covered <output id="covernum" for="cover">90%</output> of the ground</label></h2>
+        <div class="toggle" role="group" aria-label="Units">
+          <button type="button" data-unit="pct" aria-pressed="true">Percent</button>
+          <button type="button" data-unit="abs" aria-pressed="false">Shannon units</button>
+        </div>
+      </div>
+      <div id="chart"></div>
+      <input type="range" id="cover" min="0" max="100" step="1" value="90">
+      <p id="beyond" class="small" hidden>Beyond our field data. The highest cover we measured was 92%, so the model holds its 92% prediction from here to 100%.</p>
+    </section>
+
+    <section id="result" aria-live="polite">
+      <h2 id="areaname">Whole longleaf pine range</h2>
+      <p id="headline"></p>
+      <p id="range"></p>
+      <p id="scale" class="small"></p>
+      <button type="button" id="clear" class="plain" hidden>Back to the whole range</button>
+    </section>
+
+    <section aria-labelledby="findtitle">
+      <h2 id="findtitle">Choose an area</h2>
+      <form id="search">
+        <label for="address">Address or place</label>
+        <div class="row">
+          <input type="text" id="address" autocomplete="street-address" maxlength="200">
+          <button type="submit">Find</button>
+        </div>
+        <p class="small">Find sends the address to OpenStreetMap to locate it. We don't store it.</p>
+      </form>
+      <div class="pair">
+        <div><label for="state">State</label><select id="state"><option value="">Choose</option></select></div>
+        <div><label for="county">County</label><select id="county" disabled><option value="">Choose a state</option></select></div>
+      </div>
+      <div class="buttons">
+        <button type="button" id="draw">Draw an area</button>
+        <button type="button" id="uploadbtn">Upload a boundary</button>
+        <input type="file" id="upload" accept=".zip,.geojson,.json,.kml" hidden>
+      </div>
+      <p class="small">You can also click any square on the map. Uploads can be a zipped shapefile, GeoJSON or KML, and stay on your computer.</p>
+      <p id="message" role="alert"></p>
+    </section>
+
+    <section id="action">
+      <h2 id="actiontitle"></h2>
+      <p id="actiontext"></p>
+      <p><a id="actionlink" target="_blank" rel="noopener"></a></p>
+    </section>
+
+    <section aria-labelledby="savetitle">
+      <h2 id="savetitle">Save this result</h2>
+      <div class="buttons">
+        <button type="button" id="pdf">Download PDF</button>
+        <button type="button" id="csv">Download CSV</button>
+      </div>
+    </section>
+
+    <section id="about">
+      <details><summary>Show the numbers as a table</summary><div id="table"></div></details>
+      <details><summary>How to read this</summary>
+        <p>Each scenario compares predicted plant diversity at the cover you choose with the same place at 0% cogongrass. Diversity is the Shannon index, which rises with the number of species and how evenly they share the ground.</p>
+        <p>The predictions come from a Random Forest model built on 206 forest plots at 10 sites. Each square on the map averages the model's predictions of about 1 km within it. One square is about <span id="acres"></span> acres. Blank areas are outside the historic longleaf pine range, are not forest, shrub, herbaceous or wetland cover, or have soils we did not sample.</p>
+      </details>
+      <details><summary>Limits of these predictions</summary>
+        <ul>
+          <li>Only 8 of the 206 plots had more than 80% cogongrass cover, and none had more than 92%. That is where the predicted loss happens, so treat the size and timing of the drop as estimates.</li>
+          <li>The range shows the middle 95% of 30 versions of the model, each refitted to a different resample of the field sites. Ranges for a chosen area are available from 92% cover. Below that, the page shows the range for the whole region.</li>
+          <li id="refitnote"></li>
+          <li>A square describes its whole area. It can't show differences within one property.</li>
+          <li>The map shows what the model predicts if cogongrass reached a given cover. It doesn't show where cogongrass is now.</li>
+        </ul>
+      </details>
+      <details><summary>Credits, citation and privacy</summary>
+        <p id="paper"></p>
+        <p id="citation"></p>
+        <p>Research team: <span id="authors"></span>.</p>
+        <p id="funding"></p>
+        <p id="disclaimer"></p>
+        <p id="notice" hidden></p>
+        <p>Map background from <a href="https://openfreemap.org">OpenFreeMap</a>, which receives your internet address when the map loads. Place search from <a href="https://nominatim.org">Nominatim</a>, using OpenStreetMap data. County and state lines from the U.S. Census Bureau. This page sets no cookies.</p>
+      </details>
+      <div id="logos"></div>
+    </section>
+  </div>
+</main>
+<noscript>This page needs JavaScript to draw the map.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

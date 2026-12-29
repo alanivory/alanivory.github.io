@@ -1,0 +1,17 @@
+/* Page colours and font, matched to alanivory.org.
+   light-dark(a, b) means: a in light mode, b in dark mode. */
+@font-face { font-family: Archivo; src: url(vendor/archivo.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --font: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --ground: light-dark(#fcf8ef, #1f1410);   /* page */
+  --raised: light-dark(#f1e4c8, #38231a);   /* note, pressed buttons */
+  --ink:    light-dark(#2b1910, #f6ecdc);   /* text */
+  --soft:   light-dark(#69513f, #cdb8a2);   /* secondary text */
+  --line:   light-dark(#e2d4ba, #50382b);   /* rules */
+  --field:  light-dark(#8d745f, #a08873);   /* input borders */
+  --link:   light-dark(#983a06, #f5a564);   /* links, focus, loss curve */
+  --bar:    #2a1710;                        /* header */
+  --barink: #f8efe0;
+}
