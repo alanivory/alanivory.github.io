@@ -16,8 +16,18 @@ window.SITE = {
 
   name: "Alan Ivory",
   tagline: "I'm a landscape ecologist studying how disturbances (invasive species, urbanization, land-use change, hurricanes and insect outbreaks) reshape wildfire risk, biodiversity and wildlife habitat.",
-  role: "Postdoctoral Researcher, Donovan Lab, University of Florida, Gainesville, FL",
+  role: "Postdoctoral Researcher, Donovan Lab, University of Florida. Based in Gainesville and Milton, Florida.",
   cvLink: "Ivory_Alan_CV.pdf",
+
+  /* What Google and shared links show. Visitors do not see this on the page. */
+  search: {
+    title: "Alan Ivory, Landscape Ecologist | University of Florida",
+    description: "Alan Ivory is a landscape ecologist and postdoctoral researcher at the University of Florida who studies cogongrass, wildfire, wildlife and other disturbances.",
+    otherNames: ["Alan A. Ivory II", "Alan Ivory II"],
+    jobTitle: "Postdoctoral Researcher",
+    photo: "img/field-lidar.jpg",
+    topics: ["Landscape ecology", "Disturbance ecology", "Cogongrass (Imperata cylindrica)", "Fire ecology", "Invasive species", "Urban wildlife", "Remote sensing"],
+  },
 
   /* The five panels at the top of the page. "goes" must match a section:
      research, projects, outreach, teaching or media. */
@@ -35,7 +45,7 @@ window.SITE = {
   ],
 
   research: {
-    intro: "I pair field data with remotely sensed data to study landscape-level trends in disturbance and what they mean for ecosystems and the people who manage them. I work in the Donovan Lab at UF's West Florida Research and Education Center, where we study how ecosystem processes shape persistence and recovery across space and time, with a particular focus on fire: shifting wildfire regimes and prescribed fire as a management tool.",
+    intro: "I pair field data with remotely sensed data to study landscape-level trends in disturbance and what they mean for ecosystems and the people who manage them. I work in the Donovan Lab at UF's West Florida Research and Education Center in Milton, where we study how ecosystem processes shape persistence and recovery across space and time, with a particular focus on fire: shifting wildfire regimes and prescribed fire as a management tool.",
     /* fit: "contain" shows a whole figure instead of cropping it like a photo */
     themes: [
       { title: "Cogongrass and ecosystem services", img: "img/cogongrass.jpg", alt: "A cogongrass-invaded pine forest",
@@ -206,8 +216,9 @@ window.SITE = {
   contact: {
     email: "alanivory2@gmail.com",
     note: "For speaking requests, collaborations and media inquiries, email me.",
-    address: ["School of Forest, Fisheries, and Geomatic Sciences", "University of Florida", "Gainesville, Florida"],
+    address: ["School of Forest, Fisheries, and Geomatics Sciences", "University of Florida", "Gainesville, Florida"],
     social: [
+      { name: "ORCID", url: "https://orcid.org/0000-0002-2826-0133" },
       { name: "X", url: "https://x.com/DrewIvory352" },
       { name: "LinkedIn", url: "https://www.linkedin.com/in/alan-ivory-4b06a8169/" },
       { name: "Instagram", url: "https://www.instagram.com/drew.ivory19/" },

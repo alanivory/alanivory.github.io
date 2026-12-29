@@ -1,0 +1,29 @@
+# After an edit to content.js, copies its text into index.html and publishes the result.
+name: Update page text
+on:
+  push:
+    branches: [main]
+    paths: [content.js, index.html, tools/build.js]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: page-text
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: node tools/build.js
+      - name: Save and publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add index.html sitemap.xml
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update page text from content.js"
+          git pull --rebase origin main
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"   # a bot's push does not start a Pages build by itself
