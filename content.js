@@ -26,7 +26,7 @@ window.SITE = {
     otherNames: ["Alan A. Ivory II", "Alan Ivory II"],
     jobTitle: "Postdoctoral Researcher",
     photo: "img/field-lidar.jpg",
-    topics: ["Landscape ecology", "Disturbance ecology", "Cogongrass (Imperata cylindrica)", "Fire ecology", "Invasive species", "Urban wildlife", "Remote sensing"],
+    topics: ["Landscape ecology", "Disturbance ecology", "Cogongrass (Imperata cylindrica)", "Fire ecology", "Invasive species", "Urban wildlife", "Remote sensing", "Geographic information systems"],
   },
 
   /* The five panels at the top of the page. "goes" must match a section:
