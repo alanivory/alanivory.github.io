@@ -39,5 +39,5 @@ profile(was || "");
 const day = was && html === old ? was : new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 profile(day);
 fs.writeFileSync(path.join(root, "index.html"), html);
-fs.writeFileSync(path.join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${HOME}</loc><lastmod>${day}</lastmod></url>\n</urlset>\n`);
+fs.writeFileSync(path.join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${HOME}</loc><lastmod>${day}</lastmod></url>\n  <url><loc>${HOME}cogongrass/</loc></url>\n</urlset>\n`);
 console.log(html === old ? "Already up to date" : "Page text updated");

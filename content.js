@@ -147,7 +147,7 @@ window.SITE = {
     { theme: "fire", status: "In progress", title: "Fire seasonality and silver sagebrush", text: "Dormant- vs. growing-season burns and sagebrush mortality and resprouting in eastern Montana." },
     { theme: "wild", status: "Published", title: "Wildlife in stormwater sewers", text: "Vertebrate diversity and raccoon and bat use of Alachua County's sewers (*Urban Naturalist* 2024; *Urban Ecosystems* 2025)." },
     { theme: "tool", status: "In development", title: "DumR", text: "An R package that walks beginners from their variables to the right statistical test." },
-    { theme: "tool", status: "In development", title: "Cogongrass diversity explorer", text: "An interactive web app (Shiny) for exploring cogongrass cover and plant diversity." },
+    { theme: "tool", status: "Live", title: "Cogongrass Biodiversity Scenario Explorer", text: "Interactive map of predicted plant diversity at different levels of cogongrass cover across the longleaf pine range. The manuscript behind it is in review. [Open the tool](https://alanivory.org/cogongrass/)" },
     { theme: "tool", status: "Live", title: "Underground Wildlife Observer", text: "Interactive map of wildlife found in Alachua County's stormwater sewers. [Open the tool](https://www.arcgis.com/apps/dashboards/978a497c9cc04a6a9a9442e683c8dbd8)" },
   ],
 
