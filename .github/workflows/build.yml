@@ -1,4 +1,4 @@
-# After an edit to content.js, copies its text into index.html and publishes the result.
+# After an edit to content.js or index.html, remakes every page and publishes the result.
 name: Update page text
 on:
   push:
@@ -19,11 +19,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add index.html sitemap.xml
+          git add ./*.html sitemap.xml
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update page text from content.js"
+          git commit -m "Update pages from content.js"
           git pull --rebase origin main
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"   # a bot's push does not start a Pages build by itself
