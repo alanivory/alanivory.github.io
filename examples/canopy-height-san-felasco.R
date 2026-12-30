@@ -8,7 +8,7 @@
 # Method : ground points -> terrain -> height above ground -> 1 m canopy height model.
 #          lidR package: Roussel JR et al. (2020) Remote Sensing of Environment 251: 112061.
 #          https://doi.org/10.1016/j.rse.2020.112061
-# Units  : metres, in UTM zone 17N (EPSG:32617). Section 3 prints the ground elevation as a check:
+# Units  : meters, in UTM zone 17N (EPSG:32617). Section 3 prints the ground elevation as a check:
 #          about 37 to 58 m here. Values near 120 to 190 would mean the file is in feet.
 #
 # Run    : install.packages(c("lidR", "terra", "sf", "jsonlite", "ggplot2", "RCSF"))
@@ -23,14 +23,14 @@ options(lidR.progress = FALSE)
 
 # ---------- 1. settings ----------
 survey  <- "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_Alachua_2018"
-centre  <- c(lon = -82.4600, lat = 29.7220)   # degrees, inside the park
-side_m  <- 400                                # width of the square study area, metres
+center  <- c(lon = -82.4600, lat = 29.7220)   # degrees, inside the park
+side_m  <- 400                                # width of the square study area, meters
 depth   <- 11                                 # deepest octree level to read (higher = more points)
-utm     <- 32617                              # EPSG code, UTM zone 17N, metres
+utm     <- 32617                              # EPSG code, UTM zone 17N, meters
 gap_ht  <- 5                                  # canopy lower than this (m) counts as a gap
 
 # ---------- 2. download only the blocks that touch the study area ----------
-pt   <- st_transform(st_sfc(st_point(centre), crs = 4326), utm)
+pt   <- st_transform(st_sfc(st_point(center), crs = 4326), utm)
 area <- st_buffer(pt, side_m / 2, endCapStyle = "SQUARE")
 wide <- st_buffer(pt, side_m / 2 + 20, endCapStyle = "SQUARE")   # 20 m margin, trimmed later
 box  <- st_bbox(st_transform(wide, 3857))                        # the survey is stored in web Mercator
@@ -62,9 +62,9 @@ parts <- lapply(files, function(f) {
   if (is.empty(p)) NULL else { st_crs(p) <- 3857; p }
 })
 las <- do.call(rbind, parts[!vapply(parts, is.null, TRUE)])
-las <- st_transform(las, st_crs(utm))         # true metres on the ground
+las <- st_transform(las, st_crs(utm))         # true meters on the ground
 las <- filter_duplicates(clip_roi(las, st_as_sf(wide)))
-message("Points: ", npoints(las), ", ", round(npoints(las) / as.numeric(st_area(wide)), 1), " per square metre")
+message("Points: ", npoints(las), ", ", round(npoints(las) / as.numeric(st_area(wide)), 1), " per square meter")
 
 # ---------- 3. height above ground ----------
 message("Ground elevation in the file: ", paste(round(range(filter_ground(las)$Z), 1), collapse = " to "))
@@ -89,11 +89,11 @@ d$x <- d$x - min(d$x); d$y <- d$y - min(d$y)
 p <- ggplot(d, aes(x, y, fill = height_m)) +
   geom_raster() +
   coord_equal(expand = FALSE) +
-  scale_fill_gradientn(colours = c("#fbeeda", "#eebd86", "#d98236", "#a94409", "#5e2508"), name = "Canopy\nheight (m)", limits = c(0, NA)) +
+  scale_fill_gradientn(colors = c("#fbeeda", "#eebd86", "#d98236", "#a94409", "#5e2508"), name = "Canopy\nheight (m)", limits = c(0, NA)) +
   labs(title = "Canopy height, San Felasco Hammock, Florida, 2018",
-       caption = "Data: USGS 3DEP lidar. Cells are 1 m wide.", x = "Metres east", y = "Metres north") +
+       caption = "Data: USGS 3DEP lidar. Cells are 1 m wide.", x = "Meters east", y = "Meters north") +
   theme_minimal(base_size = 12) +
-  theme(plot.background = element_rect(fill = "#fcf8ef", colour = NA), text = element_text(colour = "#2b1910"),
-        axis.text = element_text(colour = "#69513f"), panel.grid = element_blank(),
-        plot.title = element_text(face = "bold"), plot.title.position = "plot", plot.caption = element_text(colour = "#69513f"))
+  theme(plot.background = element_rect(fill = "#fcf8ef", color = NA), text = element_text(color = "#2b1910"),
+        axis.text = element_text(color = "#69513f"), panel.grid = element_blank(),
+        plot.title = element_text(face = "bold"), plot.title.position = "plot", plot.caption = element_text(color = "#69513f"))
 ggsave("canopy-height-san-felasco.png", p, width = 8, height = 7, dpi = 160)

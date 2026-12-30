@@ -8,7 +8,7 @@
             U.S. Census state boundaries: TIGER/2018/States
    Method : count the years in which each pixel burned at low, moderate or high severity,
             then sum the burned area for each year.
-   Units  : area in hectares (1 ha = 10,000 square metres).
+   Units  : area in hectares (1 ha = 10,000 square meters).
    Limits : MTBS maps large fires only (about 500 acres, or 200 ha, and up in the East), and it
             includes prescribed fires. Small fires are missing, so these are not totals for all fire.
 
@@ -19,8 +19,8 @@
 // ---------- 1. settings ----------
 var firstYear = 1984;
 var lastYear = 2024;
-var exportScale = 30;     // metres, the native MTBS pixel size
-var chartScale = 300;     // metres, coarser so that the chart draws quickly
+var exportScale = 30;     // meters, the native MTBS pixel size
+var chartScale = 300;     // meters, coarser so that the chart draws quickly
 
 var florida = ee.FeatureCollection('TIGER/2018/States').filter(ee.Filter.eq('NAME', 'Florida'));
 var mtbs = ee.ImageCollection('USFS/GTAC/MTBS/annual_burn_severity_mosaics/v1').select('Severity');
@@ -47,7 +47,7 @@ Map.addLayer(timesBurned.selfMask(), {min: 1, max: 6, palette: ['eebd86', 'd9823
 // ---------- 4. burned area by year ----------
 var areaByYear = function (scale) {
   return ee.FeatureCollection(burnedByYear.map(function (img) {
-    var area = img.multiply(ee.Image.pixelArea()).divide(1e4)      // square metres -> hectares
+    var area = img.multiply(ee.Image.pixelArea()).divide(1e4)      // square meters -> hectares
       .reduceRegion({reducer: ee.Reducer.sum(), geometry: florida.geometry(), scale: scale,
         crs: 'EPSG:5070', maxPixels: 1e10, tileScale: 4});         // 5070 = equal-area projection for the U.S.
     return ee.Feature(null, {year: img.get('year'), burned_ha: area.get('burned')});

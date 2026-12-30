@@ -12,7 +12,7 @@
      - To give a study its own page, copy a whole block in "studies" near the end
        of this file. "page" becomes the address: "my-study" makes my-study.html.
      - focus: which part of a photo stays in view, e.g. "50% 30%"
-       (left-right %, top-bottom %). Leave it out for the centre.
+       (left-right %, top-bottom %). Leave it out for the center.
    ============================================================ */
 window.SITE = {
 
@@ -322,7 +322,7 @@ window.SITE = {
           photos: [ { img: "img/sampling-invaded.jpg", alt: "Two researchers bent over a plot in waist-high grass under pines", caption: "Sampling a plot in tall grass" },
             { img: "img/sampling-quadrat.jpg", alt: "Two researchers standing at a square sampling frame in an open pine forest", caption: "Recording a plot in open pine forest" } ] },
         { title: "What we found",
-          text: ["Invaded plots held more fuel: up to 1.96 more tonnes per hectare of live fuel and up to 1.88 more of dead fuel. The increase in live fuel was greatest in summer and at lower latitudes.",
+          text: ["Invaded plots held more fuel: up to 1.96 more metric tons per hectare of live fuel and up to 1.88 more of dead fuel. The increase in live fuel was greatest in summer and at lower latitudes.",
             "Modeled fires spread faster and burned with longer flames in invaded plots, and the difference was largest in spring. Surface fires were also more likely to move into the tree crowns."],
           table: { head: ["Increase with cogongrass", "Median", "Spring"], rows: [["Rate of spread (m/min)", "+0.75", "+2.60"], ["Flame length (m)", "+0.16", "+0.80"]],
             note: "Modeled surface fire in invaded compared with non-invaded plots." } },
